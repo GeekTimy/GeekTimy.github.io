@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeekTimy · Welcome</title>
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <style>
+    :root { color-scheme: light dark; --paper: light-dark(#f8f5eb, #151e2b); --ink: light-dark(#202c36, #f4efdf); --accent: light-dark(#be502b, #ff996e); }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, sans-serif; }
+    .page { max-width: 86rem; min-height: 100svh; margin: auto; padding: clamp(1.25rem, 5vw, 4.5rem); display: flex; flex-direction: column; }
+    header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid currentColor; padding-bottom: 1.25rem; }
+    .brand { font-weight: 700; letter-spacing: -.04em; font-size: 1.25rem; }
+    button, a { color: inherit; font: inherit; }
+    button { border: 1px solid currentColor; border-radius: 2rem; padding: .65rem 1rem; background: transparent; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    main { flex: 1; display: grid; align-content: center; padding: 4rem 0; }
+    .sun { width: clamp(3.5rem, 10vw, 8rem); aspect-ratio: 2; border-radius: 8rem 8rem 0 0; background: var(--accent); transform-origin: bottom; }
+    h1 { font: normal clamp(3.25rem, 13vw, 12rem)/1.1 Georgia, serif; letter-spacing: -.065em; margin: .13em 0 .22em; }
+    a { width: fit-content; text-underline-offset: .3em; }
+    @media (prefers-reduced-motion: no-preference) {
+      .sun { animation: rise .65s ease-out both; }
+      @keyframes rise { from { transform: scaleY(.12); opacity: .3; } to { transform: scaleY(1); opacity: 1; } }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header><span class="brand">GeekTimy</span><button id="theme" type="button" hidden>Switch theme</button></header>
+    <main>
+      <div class="sun" aria-hidden="true"></div>
+      <h1>Welcome.</h1>
+      <a href="https://github.com/GeekTimy">GitHub profile ↗</a>
+    </main>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const button = document.getElementById("theme");
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    function dark() { return root.dataset.theme ? root.dataset.theme === "dark" : system.matches; }
+    function label() { button.textContent = dark() ? "Use light theme" : "Use dark theme"; }
+    button.addEventListener("click", () => {
+      root.dataset.theme = dark() ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+      label();
+    });
+    system.addEventListener("change", label);
+    label();
+    button.hidden = false;
+  </script>
+</body>
+</html>
